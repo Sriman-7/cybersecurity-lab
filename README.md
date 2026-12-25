@@ -5,6 +5,7 @@
 | Day | Project | Focus |
 | --- | --- | --- |
 | 01 · 2026-12-24 | [Integrity Lens](projects/01-integrity-lens/) | SHA-256 file integrity verification |
+| 02 · 2026-12-25 | [Log Signal](projects/02-log-signal/) | Explainable log review with one-click synthetic sample |
 
 ## Run the labs
 Each project has its own instructions and tests. Start with its README. No live targets, third-party scanning, or real credentials are needed.

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Log Signal | Cybersecurity Lab</title><link rel="stylesheet" href="style.css"><script defer src="core.js"></script><script defer src="app.js"></script></head>
+<body><main class="shell">
+<header class="mast"><div class="brand"><span class="logo" aria-hidden="true">LS</span><span>CYBERSECURITY LAB <small> / 02</small></span></div><span class="pill"><span class="dot"></span> LOCAL ONLY</span></header>
+<section class="intro"><div><p class="eyebrow">DEFENSIVE LAB · LOG ANALYSIS</p><h1>Log <span>Signal</span></h1><p>Turn practice events into a readable timeline. Review unusual activity, understand why it was flagged, and keep your data on your device.</p></div><button id="sample" class="primary">Load sample logs <span aria-hidden="true">↗</span></button></section>
+<section class="metrics" aria-label="Summary">
+<div class="metric"><p>EVENTS LOADED</p><strong id="total">0</strong><small>All validated records</small></div>
+<div class="metric"><p>NEEDS REVIEW</p><strong id="reviewCount" class="amber">0</strong><small>Matched a review rule</small></div>
+<div class="metric"><p>DENIED ACTIONS</p><strong id="deniedCount">0</strong><small>Sign-in or other action</small></div>
+<div class="metric"><p>DISTINCT ACTORS</p><strong id="actors">0</strong><small>Demo account labels</small></div>
+</section>
+<div class="workspace">
+<section class="panel events" aria-labelledby="event-title"><div class="panel-header"><div><h2 id="event-title">Event timeline</h2><p id="summary" role="status" aria-live="polite">Load sample logs to start.</p></div><button id="reset" class="subtle">Reset filters</button></div>
+<div class="filters"><label>View<select id="mode"><option value="all">All events</option><option value="review">Needs review</option><option value="denied">Denied actions</option></select></label><label>Search<input id="query" type="search" placeholder="Actor, action, resource…"></label></div>
+<div id="list" class="event-list"><p class="empty">Your event timeline will appear here.</p></div></section>
+<aside class="panel details" aria-labelledby="detail-title"><p class="eyebrow">EVENT INSPECTOR</p><h2 id="detail-title">Select an event</h2><p id="detail" aria-live="polite">Choose a timeline row to read the review reason.</p><dl id="metadata"></dl>
+<div class="note"><strong>Review ≠ compromise</strong><p>Flags are simple practice rules, not evidence of malware or an intrusion. Check the surrounding context.</p></div><details class="rules"><summary>How rules work</summary><ul><li>3 or more denied sign-ins by one actor within 5 minutes</li><li>A successful permission change</li></ul></details></aside>
+</div>
+<section class="panel input-panel"><div><h2>Try your own synthetic logs</h2><p>Paste newline-delimited JSON using the sample schema. No real account details or private logs.</p></div><label for="source">JSON Lines (up to 1,000 events)</label><textarea id="source" rows="4" maxlength="150000" spellcheck="false" placeholder='{"timestamp":"2026-12-25T09:00:00Z", "actor":"demo", ...}'></textarea><div class="input-actions"><button id="analyze" class="primary">Analyze pasted events</button><button id="clear" class="subtle">Clear</button><p id="error" role="alert"></p></div></section>
+<footer>LOG SIGNAL <span>Learning lab · No uploads · Synthetic data encouraged</span></footer>
+</main></body></html>
+
