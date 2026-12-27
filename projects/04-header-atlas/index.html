@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Header Atlas • Defensive HTTP lab</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header class="top"><div class="brand"><span class="mark" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 6v5c0 4.8-2.5 8.1-8 10-5.5-1.9-8-5.2-8-10V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span><span>HEADER<span class="accent">ATLAS</span><small>CYBERSECURITY LAB / 04</small></span></div><span class="local"><i></i> Offline simulation</span></header>
+<main>
+<section class="intro"><div><p class="eyebrow">DEFENSIVE WEB SECURITY</p><h1>Small headers.<br><em>Meaningful protections.</em></h1><p>Learn what common browser security headers actually do. Compare synthetic responses, understand the findings, and see how transport changes the outcome.</p></div><aside class="callout"><span class="tiny">LAB NOTE 004</span><strong>Presence is not proof.</strong><p>This is a learning checklist, not a vulnerability scanner or security score.</p></aside></section>
+<section class="grid" aria-label="Header lab">
+<article class="panel editor"><p class="eyebrow">01 / INPUT</p><h2>Simulate a response</h2>
+<div class="presets" aria-label="Synthetic examples"><button data-preset="basic" aria-pressed="false">Unconfigured</button><button data-preset="mixed" aria-pressed="true">Partial</button><button data-preset="baseline" aria-pressed="false">Baseline</button><button data-preset="http" aria-pressed="false">HTTP</button></div>
+<div class="transport"><label for="transport">Simulated connection</label><select id="transport"><option value="https">HTTPS</option><option value="http">HTTP</option></select></div>
+<label for="headers" class="fieldlabel">Response headers <span>synthetic data only</span></label>
+<textarea id="headers" maxlength="12000" spellcheck="false" autocomplete="off" rows="12" aria-describedby="privacy"></textarea>
+<p id="privacy" class="hint">No requests to any website. Do not paste credentials, cookies or real private headers.</p>
+<div class="actions"><button id="run" class="primary">Review headers <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 16 16 4M8 4h8v8"/></svg></button><button id="reset">Reset example</button></div><p id="problem" role="alert" hidden></p>
+</article>
+<article class="panel results"><div class="resulthead"><div><p class="eyebrow">02 / FINDINGS</p><h2>Protection overview</h2></div><span class="tag">5 learning checks</span></div>
+<div class="counts" aria-live="polite"><div class="count seen"><strong id="seen">—</strong><span>Baseline seen</span></div><div class="count review"><strong id="review">—</strong><span>Needs review</span></div><div class="count missing"><strong id="missing">—</strong><span>Not declared</span></div></div>
+<div id="findings" class="findings" aria-live="polite"></div>
+<p class="hint" id="parse-note"></p>
+</article>
+</section>
+<section class="learn"><div><p class="eyebrow">03 / TAKEAWAY</p><h2>Test before rollout.</h2></div><p>Try the baseline example, change the transport to HTTP, and review again. Why does the HSTS finding change? Compare the partial example to learn why report-only CSP is different.</p></section>
+</main><footer>Header Atlas · Local-first educational demo · No network calls or telemetry</footer>
+</body></html>
