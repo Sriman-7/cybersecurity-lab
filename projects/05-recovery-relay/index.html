@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A safe fictional backup-recovery planning exercise. Learn RPO, RTO and dependency ordering."><title>Recovery Relay · Cybersecurity Lab</title>
+<link rel="stylesheet" href="style.css"><script type="module" src="app.mjs"></script></head>
+<body>
+<header class="mast"><a class="brand" href="./"><span class="mark" aria-hidden="true">↳</span> RECOVERY<span>RELAY</span></a><span class="lab">CYBERSECURITY LAB <b>05</b> / OFFLINE EXERCISE</span></header>
+<main>
+<section class="hero" aria-labelledby="title"><div><p class="eyebrow"><span></span> RESILIENCE / INCIDENT RECOVERY</p><h1 id="title">Restore in the<br><em>right order.</em></h1><p class="lede">A backup is only useful if it can be restored when needed. Arrange fictional service recoveries, compare time and data-loss objectives, and discover which dependencies come first.</p></div>
+<div class="concept"><span class="eyebrow">FIELD NOTES / 01–03</span><p><b>RPO</b><span>Recovery point objective<br>Maximum acceptable data loss (time).</span></p><p><b>RTO</b><span>Recovery time objective<br>Maximum acceptable downtime.</span></p><p><b>TEST</b><span>Restore rehearsal<br>Evidence matters more than a green estimate.</span></p></div></section>
+<section class="workspace" aria-labelledby="workspace-title"><div class="section-line"><div><p class="eyebrow">01 / CHOOSE A SCENARIO</p><h2 id="workspace-title">Recovery drill</h2></div><span class="pill">SYNTHETIC DATA ONLY</span></div>
+<div class="scenario-tabs" id="scenario-tabs" role="group" aria-label="Scenario"></div><p class="scenario-detail" id="scenario-detail"></p>
+<div class="metrics" aria-label="Plan estimates" aria-live="polite"><article><span>SERVICES SCHEDULED</span><strong id="scheduled">–</strong><small>Dependencies satisfied</small></article><article><span>RESTORE TIME</span><strong id="elapsed">–</strong><small>One recovery crew</small></article><article><span>RPO GAPS</span><strong id="rpo">–</strong><small>Older than allowed</small></article><article><span>RTO GAPS</span><strong id="rto">–</strong><small>Late scheduled services</small></article></div>
+<div class="plan-grid">
+<section class="plan" aria-labelledby="plan-title"><div class="plan-head"><div><p class="eyebrow">02 / RESTORE SEQUENCE</p><h2 id="plan-title">Arrange the queue</h2></div><div class="actions"><button id="suggest" type="button" class="primary">Dependency-first plan</button><button id="reset" type="button" class="secondary">Reset</button></div></div>
+<p class="helper">Move each service up or down. A missing prerequisite blocks the service, which is skipped without consuming restore time.</p><ol id="queue" class="queue"></ol></section>
+<aside class="analysis-panel" aria-labelledby="readout"><p class="eyebrow">03 / REVIEW</p><h2 id="readout">Recovery readout</h2>
+<div id="summary" class="summary" role="status"></div><div class="tickline"><span>ESTIMATED TIMELINE</span><span>HOURS</span></div><div id="timeline" class="timeline" aria-label="Estimated timeline"></div>
+<h3>What to improve</h3><ul id="advice" class="advice"></ul><p class="fine">Estimated, not verified recovery. Snapshot age is an approximation of potential loss; a rehearsal is evidence, not a guarantee.</p></aside>
+</div>
+</section></main><footer><span>DAY 05 / RECOVERY RELAY</span><span>Fictional offline learning lab · No network requests or real backup operations</span></footer>
+</body></html>

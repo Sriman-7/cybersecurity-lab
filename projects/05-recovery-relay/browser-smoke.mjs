@@ -1,0 +1,52 @@
+import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+import { join } from "node:path";
+const { chromium } = createRequire(import.meta.url)("playwright");
+const root=fileURLToPath(new URL(".",import.meta.url));
+const files={"/":"index.html","/index.html":"index.html","/style.css":"style.css","/app.mjs":"app.mjs","/relay.mjs":"relay.mjs"};
+const mime={".html":"text/html",".css":"text/css",".mjs":"text/javascript"};
+const server=createServer(async(req,res)=>{
+ const f=files[req.url];
+ if(!f){res.writeHead(404).end();return}
+ res.writeHead(200,{"Content-Type":mime[f.slice(f.lastIndexOf("."))]});
+ res.end(await readFile(join(root,f)));
+});
+await new Promise(r=>server.listen(0,"127.0.0.1",r));
+const url="http://127.0.0.1:"+server.address().port;
+let browser;
+try{
+ browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,headless:true});
+ const page=await browser.newPage({viewport:{width:1440,height:980}});
+ const errors=[],outbound=[];page.on("pageerror",e=>errors.push(e.message));
+ await page.route("**/*",r=>{if(!r.request().url().startsWith(url+"/")){outbound.push(r.request().url());return r.abort()}return r.continue()});
+ await page.goto(url);await page.locator(".service").first().waitFor();
+ assert.equal(await page.locator("#scheduled").textContent(),"3/5");
+ assert.equal(await page.locator("#rto").textContent(),"1");
+ assert.equal(await page.locator("#queue li").count(),5);
+ await page.getByRole("button",{name:"Move Customer portal down",exact:true}).click();
+ assert.equal(await page.locator("#queue li").first().getAttribute("data-service"),"archive");
+ assert.equal(await page.evaluate(()=>document.activeElement?.getAttribute("aria-label")),"Move Customer portal down");
+ await page.getByRole("button",{name:"Dependency-first plan",exact:true}).click();
+ assert.equal(await page.locator("#scheduled").textContent(),"5/5");
+ assert.equal(await page.locator("#rpo").textContent(),"2");
+ assert.equal(await page.locator("#rto").textContent(),"0");
+ assert.equal(await page.locator("#elapsed").textContent(),"8h");
+ assert.match(await page.locator("#summary").textContent(),/1 without a recorded rehearsal/);
+ await page.screenshot({path:join(root,"desktop-preview.png"),fullPage:true});
+ await page.getByRole("button",{name:"After a backup drill",exact:true}).click();
+ await page.getByRole("button",{name:"Dependency-first plan",exact:true}).click();
+ assert.match(await page.locator("#summary").textContent(),/All synthetic objectives met/);
+ assert.equal(await page.locator("#elapsed").textContent(),"6h");
+ await page.setViewportSize({width:390,height:844});
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),true);
+ await page.getByRole("button",{name:"Reset",exact:true}).click();
+ assert.equal(await page.locator("#scheduled").textContent(),"3/5");
+ await page.getByRole("button",{name:"Dependency-first plan",exact:true}).click();
+ assert.equal(await page.locator("#scheduled").textContent(),"5/5");
+ await page.screenshot({path:join(root,"mobile-preview.png"),fullPage:true});
+ assert.deepEqual(errors,[]);assert.deepEqual(outbound,[]);
+ console.log("Browser smoke passed: desktop/mobile, move/focus, dependency-first, scenario switching, reset, no overflow, no outbound network or page errors.");
+}finally{await browser?.close();await new Promise(r=>server.close(r));}
