@@ -9,6 +9,7 @@
 | 03 · 2026-12-26 | [Access Compass](projects/03-access-compass/) | Interactive least-privilege access review |
 | 04 · 2026-12-27 | [Header Atlas](projects/04-header-atlas/) | Offline HTTP response-header learning lab |
 | 05 · 2026-12-28 | [Recovery Relay](projects/05-recovery-relay/) | Backup readiness, RPO/RTO and dependency planning |
+| 06 · 2026-12-29 | [Privacy Ledger](projects/06-privacy-ledger/) | Purpose-specific data minimization and aggregation |
 
 ## Run the labs
 Each project has its own instructions and tests. Start with its README. No live targets, third-party scanning, or real credentials are needed.

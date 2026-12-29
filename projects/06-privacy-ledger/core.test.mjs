@@ -1,0 +1,17 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {sample,policies,minimize} from './core.mjs';
+test('reliability projects exact allowed keys',()=>{const r=minimize(sample,'reliability');assert.equal(r.rows.length,6);for(const row of r.rows)assert.deepEqual(Object.keys(row),['service','event','outcome','duration'])});
+test('exclusions counted before aggregation',()=>{const r=minimize(sample,'reliability');assert.equal(r.inputCells,48);assert.equal(r.removedCells,24);assert.equal(r.outputCells,24)});
+test('usage aggregates six records into four groups',()=>{const r=minimize(sample,'usage');assert.equal(r.outputRows,4);assert.equal(r.rows.reduce((n,r)=>n+r.count,0),6);assert.equal(r.removedCells,36);assert.equal(r.outputCells,12)});
+test('usage keeps exact output keys',()=>{for(const r of minimize(sample,'usage').rows)assert.deepEqual(Object.keys(r),['service','event','count'])});
+test('group totals accurate',()=>{const r=minimize(sample,'usage').rows;assert.equal(r.find(x=>x.service==='Library'&&x.event==='Read').count,2);assert.equal(r.find(x=>x.service==='Portal'&&x.event==='Save').count,2)});
+test('new unknown keys excluded',()=>{const r=minimize([{...sample[0],newField:'demo-extra'}],'reliability');assert.equal(r.removedCells,5);assert.equal(Object.hasOwn(r.rows[0],'newField'),false)});
+test('empty input',()=>{for(const p of Object.keys(policies)){const r=minimize([],p);assert.equal(r.outputRows,0);assert.equal(r.inputCells,0)}});
+test('invalid purpose and inherited name rejected',()=>{for(const p of ['other','toString','__proto__'])assert.throws(()=>minimize(sample,p),TypeError)});
+test('missing values rejected',()=>assert.throws(()=>minimize([{service:'Library'}],'usage'),TypeError));
+test('arbitrary strings rejected even on allowed key',()=>assert.throws(()=>minimize([{...sample[0],service:'Unrecognized'}],'usage'),TypeError));
+test('nested value rejected',()=>assert.throws(()=>minimize([{...sample[0],outcome:{name:'OK'}}],'reliability'),TypeError));
+test('inherited fields rejected',()=>assert.throws(()=>minimize([Object.create(sample[0])],'usage'),TypeError));
+test('bad input shape',()=>{for(const v of [null,{},[null],[[]],Array(101).fill(sample[0])])assert.throws(()=>minimize(v,'usage'),TypeError)});
+test('input remains unchanged',()=>{const a=JSON.stringify(sample);minimize(sample,'usage');minimize(sample,'reliability');assert.equal(JSON.stringify(sample),a)});
+test('deterministic grouping independent of input order',()=>assert.deepEqual(minimize([...sample].reverse(),'usage').rows,minimize(sample,'usage').rows));
+test('policy and demo rows frozen',()=>{assert.ok(Object.isFrozen(policies.usage.keep));assert.ok(Object.isFrozen(sample[0]))});
