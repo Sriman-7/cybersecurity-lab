@@ -10,6 +10,7 @@
 | 04 · 2026-12-27 | [Header Atlas](projects/04-header-atlas/) | Offline HTTP response-header learning lab |
 | 05 · 2026-12-28 | [Recovery Relay](projects/05-recovery-relay/) | Backup readiness, RPO/RTO and dependency planning |
 | 06 · 2026-12-29 | [Privacy Ledger](projects/06-privacy-ledger/) | Purpose-specific data minimization and aggregation |
+| 07 · 2026-12-30 | [Intake Guard](projects/07-intake-guard/) | Strict pre-import schema validation and duplicate quarantine |
 
 ## Run the labs
 Each project has its own instructions and tests. Start with its README. No live targets, third-party scanning, or real credentials are needed.
