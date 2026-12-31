@@ -12,6 +12,7 @@
 | 06 · 2026-12-29 | [Privacy Ledger](projects/06-privacy-ledger/) | Purpose-specific data minimization and aggregation |
 | 07 · 2026-12-30 | [Intake Guard](projects/07-intake-guard/) | Strict pre-import schema validation and duplicate quarantine |
 | 08 · 2026-12-31 | [Trust Window](projects/08-trust-window/) | Certificate renewal planning and expiry inventory |
+| 09 · 2027-01-01 | [Patch Compass](projects/09-patch-compass/) | Explainable patch prioritization and evidence review |
 
 ## Run the labs
 Each project has its own instructions and tests. Start with its README. No live targets, third-party scanning, or real credentials are needed.
