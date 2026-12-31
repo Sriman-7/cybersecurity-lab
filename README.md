@@ -11,6 +11,7 @@
 | 05 · 2026-12-28 | [Recovery Relay](projects/05-recovery-relay/) | Backup readiness, RPO/RTO and dependency planning |
 | 06 · 2026-12-29 | [Privacy Ledger](projects/06-privacy-ledger/) | Purpose-specific data minimization and aggregation |
 | 07 · 2026-12-30 | [Intake Guard](projects/07-intake-guard/) | Strict pre-import schema validation and duplicate quarantine |
+| 08 · 2026-12-31 | [Trust Window](projects/08-trust-window/) | Certificate renewal planning and expiry inventory |
 
 ## Run the labs
 Each project has its own instructions and tests. Start with its README. No live targets, third-party scanning, or real credentials are needed.
