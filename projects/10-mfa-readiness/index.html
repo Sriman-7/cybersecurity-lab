@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MFA Readiness | Cybersecurity Lab</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<a class="skip" href="#main">Skip to lab</a>
+<header class="mast"><span class="brand">SECURITY LAB<span class="dot"></span></span><span class="labno">DAY 10 / 2027</span></header>
+<main id="main">
+<section class="intro"><div><p class="eyebrow">IDENTITY DEFENSE / TRAINING TABLETOP</p><h1>MFA <span>Readiness.</span></h1><p class="lede">Review fictional accounts for strong authentication and verified recovery. Change the policy, inspect the evidence, and simulate improvements without touching an account.</p></div><aside class="badge"><span>LOCAL ONLY</span><b>08</b><span>SYNTHETIC ACCOUNTS</span></aside></section>
+<section aria-label="Readiness summary" class="metrics" id="metrics" aria-live="polite"></section>
+<section class="controls" aria-label="Policy and filtering"><label class="check"><input type="checkbox" id="strict"><span><b>Require phishing-resistant methods for all accounts</b><small>Privileged accounts always require them in this lab.</small></span></label><label class="filter">Show readiness tier <select id="filter"><option value="all">All accounts</option></select></label><button id="reset" class="secondary">Reset lab</button></section>
+<div class="workspace">
+<section class="queue" aria-labelledby="queue-heading"><div class="section-head"><p class="eyebrow">01 / EVIDENCE QUEUE</p><h2 id="queue-heading">Account inventory</h2><p>Choose an account to inspect the decision.</p></div><div id="rows" class="rows"></div><p id="count" class="quiet" aria-live="polite"></p></section>
+<aside class="inspector" aria-labelledby="detail-title"><div class="section-head"><p class="eyebrow">02 / DECISION BRIEF</p><h2 id="detail-title">Selected account</h2><p id="detail-meta"></p></div><div id="detail" aria-live="polite"></div><div class="separator"></div><h3>Simulate remediation</h3><p class="quiet">Change only fictional evidence. No real codes or recovery keys belong here.</p><form id="simulate"><label for="method">Authentication method</label><select id="method"></select><label for="enrolled">Enrollment test</label><select id="enrolled"><option value="true">Verified</option><option value="false">Not verified</option><option value="null">Unknown</option></select><label for="recovery">Recovery test</label><select id="recovery"><option value="true">Verified</option><option value="false">Not verified</option><option value="null">Unknown</option></select><button type="submit" class="primary">Apply simulation</button><p id="status" role="status"></p></form></aside>
+</div>
+<section class="footnote"><h2>What this measures</h2><p>Readiness here is a deliberately simplified classroom policy, not an assurance of safety. Real-world MFA choices depend on identity provider, device and recovery policies, actual enrollment and tested access recovery. Passkeys or security keys must be correctly implemented; one-time code methods are not phishing-resistant.</p></section>
+</main>
+<footer>AI-assisted educational project · No scanning, no real identities, no credentials, no network calls.</footer>
+<script type="module" src="app.mjs"></script>
+</body></html>
