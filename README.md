@@ -13,6 +13,7 @@
 | 07 · 2026-12-30 | [Intake Guard](projects/07-intake-guard/) | Strict pre-import schema validation and duplicate quarantine |
 | 08 · 2026-12-31 | [Trust Window](projects/08-trust-window/) | Certificate renewal planning and expiry inventory |
 | 09 · 2027-01-01 | [Patch Compass](projects/09-patch-compass/) | Explainable patch prioritization and evidence review |
+| 10 · 2027-01-02 | [MFA Readiness](projects/10-mfa-readiness/) | Authentication and recovery evidence tabletop |
 
 ## Run the labs
 Each project has its own instructions and tests. Start with its README. No live targets, third-party scanning, or real credentials are needed.
